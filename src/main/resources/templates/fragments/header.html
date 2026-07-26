@@ -1,0 +1,76 @@
+<header th:fragment="navbar" class="main-header">
+	<div class="navbar-container">
+
+		<h2 class="brand-title">
+			<a th:href="@{/}">
+				<img th:src="@{/images/home/the-cookie-store-logo.png}" alt="logo" style="height: 60px;">
+			</a>
+		</h2>
+
+		<nav class="nav-links">
+			<a th:href="@{/}" class="nav-link">Home</a>
+			<a th:href="@{/about}" class="nav-link">About Us</a>
+			<a th:href="@{/products}" class="nav-link">Products</a>
+		</nav>
+
+		<nav class="nav-links">
+			<a th:href="@{/carts}" class="nav-link cart-link">
+
+				<!-- Cart Icon -->
+				<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+					class="cart-icon">
+					<circle cx="9" cy="21" r="1"></circle>
+					<circle cx="20" cy="21" r="1"></circle>
+					<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+				</svg>
+
+				<!-- Cart Count -->
+				<!-- <span th:if="${cartCount != null && cartCount > 0}" th:text="${cartCount}" class="cart-badge" id="cart-count">0</span>-->
+				<span
+				    id="cart-count"
+				    class="cart-badge"
+				    th:text="${cartCount}"
+				    th:style="${cartCount == 0} ? 'display:none' : ''">
+				</span>
+			</a>
+
+			<!-- Profile Menu (Dropdown if logged in, Direct link to login if guest) -->
+			<div class="profile-dropdown-container">
+
+				<!-- IF LOGGED IN: Hoverable Dropdown -->
+				<div sec:authorize="isAuthenticated()" class="profile-dropdown">
+					<div class="nav-link profile-icon-btn">
+						<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+							stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+							class="profile-icon">
+							<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+							<circle cx="12" cy="7" r="4"></circle>
+						</svg>
+					</div>
+
+					<!-- Dropdown Menu Content -->
+					<div class="dropdown-menu">
+						<a th:href="@{/users/profile}" class="dropdown-item">Profile</a>
+						<a th:href="@{/orders/order-history}" class="dropdown-item">Order History</a>
+						<div class="dropdown-divider"></div>
+						<!-- Logout Form (POST required by Spring Security) -->
+						<form th:action="@{/logout}" method="post" class="logout-form">
+							<button type="submit" class="dropdown-item logout-btn">Logout</button>
+						</form>
+					</div>
+				</div>
+
+				<!-- IF NOT LOGGED IN: Direct link to Login Page -->
+				<a sec:authorize="isAnonymous()" th:href="@{/login}" class="nav-link" title="Login">
+					<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+						stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+						class="profile-icon">
+						<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+						<circle cx="12" cy="7" r="4"></circle>
+					</svg>
+				</a>
+			</div>
+		</nav>
+	</div>
+</header>

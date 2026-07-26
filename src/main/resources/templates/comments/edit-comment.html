@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Edit Comment</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/profile.css}">
+	<link rel="stylesheet" th:href="@{/css/login.css}">
+	<link rel="stylesheet" th:href="@{/css/details.css}">
+	<link rel="stylesheet" th:href="@{/css/comment.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<div class="container">
+		<div class="page-header">
+			<a href="javascript:void(0);" onclick="history.back();" class="btn-back">
+				<!-- Left Arrow SVG -->
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="19" y1="12" x2="5" y2="12"></line>
+					<polyline points="12 19 5 12 12 5"></polyline>
+				</svg>
+				<span>Go Back</span>
+			</a>
+
+			<h1 class="page-title">Edit Comment</h1>
+		</div>
+
+		<div class="profile-container">
+			<div class="profile-card">
+				<div class="comment-header" style="margin-bottom: 20px;">
+					<img th:src="${commentDto.imageFileName != null ? '/images/users/' + commentDto.imageFileName : '/images/users/default-avatar.jpg'}"
+						alt="User Avatar">
+					<span th:text="${commentDto.username}" class="comment-username">Username</span>
+				</div>
+
+				<form th:action="@{/comments/edit}" th:object="${commentDto}" method="post" class="login-form">
+					<input type="hidden" th:field="*{id}" />
+					<input type="hidden" th:field="*{productId}" />
+
+					<div class="input-group" style="display: flex; flex-direction: row; justify-content: space-between;">
+						<label>Rating</label>
+						<!-- Star Rating Container -->
+						<div class="star-rating">
+							<!-- Radio buttons arranged in REVERSE order (5 to 1) for CSS ~ selector logic -->
+							<input type="radio" id="star5" th:field="*{rating}" value="5" />
+							<label for="star5" title="5 stars">&#9733;</label>
+
+							<input type="radio" id="star4" th:field="*{rating}" value="4" />
+							<label for="star4" title="4 stars">&#9733;</label>
+
+							<input type="radio" id="star3" th:field="*{rating}" value="3" />
+							<label for="star3" title="3 stars">&#9733;</label>
+
+							<input type="radio" id="star2" th:field="*{rating}" value="2" />
+							<label for="star2" title="2 stars">&#9733;</label>
+
+							<input type="radio" id="star1" th:field="*{rating}" value="1" />
+							<label for="star1" title="1 star">&#9733;</label>
+						</div>
+
+						<!-- Error Message -->
+						<p th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" class="error-msg"></p>
+					</div>
+
+					<div class="input-group">
+						<label>Description</label>
+						<textarea th:field="*{description}" placeholder="Write your comment..." rows="3"></textarea>
+						<p th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="error-msg"></p>
+					</div>
+
+					<div class="btn-group-vertical">
+						<button type="submit" class="btn-action btn-primary">Edit Comment</button>
+						<a th:href="@{'/products/' + *{productId}}" class="btn-action btn-secondary">Cancel</a>
+					</div>
+
+				</form>
+			</div>
+		</div>
+
+	</div>
+
+
+
+</body>
+
+</html>

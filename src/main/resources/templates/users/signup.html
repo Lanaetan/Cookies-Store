@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Sign Up</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/profile.css}">
+	<link rel="stylesheet" th:href="@{/css/login.css}">
+	<link rel="stylesheet" th:href="@{/css/signup.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/login-header :: navbar}"></div>
+
+	<div class="login-container">
+		<div class="profile-card">
+			<form th:action="@{/signup}" th:object="${userDto}" method="post" class="login-form">
+				<h2>Sign Up</h2>
+
+				<!-- Spring Security automatically appends ?error when authentication fails -->
+				<div th:if="${param.error}" class="error-alert">Invalid email or password.</div>
+				<div th:if="${error}" class="error-alert" th:text="${error}"></div>
+
+				<div class="input-group">
+					<label for="username">Username</label>
+					<input type="text" th:field="*{username}" placeholder="Username" required />
+					<p th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error-alert"></p>
+				</div>
+
+				<div class="input-group">
+					<label for="email">Email</label>
+					<input type="email" th:field="*{email}" placeholder="Email" required />
+					<p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-alert"></p>
+				</div>
+
+				<div class="input-group">
+					<label for="password">Password</label>
+					<input type="text" th:field="*{password}" placeholder="Password" required />
+					<p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-alert"></p>
+				</div>
+
+				<!-- <div class="input-group">
+					<label for="role">Role</label>
+					<select id="role" th:field="*{role}" class="select-input">
+						<option value="" disabled selected>Select a Role</option>
+						<option value="customer">Customer</option>
+						<option value="admin">Admin</option>
+					</select>
+					<p th:if="${#fields.hasErrors('role')}" th:errors="*{role}" class="error-alert"></p>
+				</div> -->
+
+				<button type="submit" class="btn-action btn-primary">Sign Up</button>
+
+				<div class="login-footer">
+					<div class="footer-link-item">
+						<span>Already have an account?</span>
+						<a th:href="@{/users/login}">Login</a>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+
+
+</body>
+
+</html>

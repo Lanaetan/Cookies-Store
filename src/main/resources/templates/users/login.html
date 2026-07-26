@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Login</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/profile.css}">
+	<link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/login-header :: navbar}"></div>
+
+	<div class="login-container" style="display: flex; flex-direction: column;">
+
+		<!-- Status Message -->
+		<div th:if="${param.registered}" class="toast-alert success-alert" style="color: green;">
+			Sign Up successfully! Please login again
+		</div>
+
+		<div th:if="${param.resetSuccess}" class="toast-alert success-alert" style="color: green;">
+			Password reset successfully! Please login again
+		</div>
+
+		<div th:if="${param.logout}" class="toast-alert success-alert" style="color: green;">
+			You have been logged out
+		</div>
+
+		<div class="profile-card">
+			<form th:action="@{/login}" method="post" class="login-form">
+				<h2>Welcome Back</h2>
+
+				<!-- Spring Security automatically appends ?error when authentication fails -->
+				<div th:if="${param.error}" class="error-alert">
+					Invalid email or password
+				</div>
+
+				<div class="input-group">
+					<label for="email">Email</label>
+					<input type="email" id="email" name="email" placeholder="customer@example.com" required />
+				</div>
+
+				<div class="input-group">
+					<label for="password">Password</label>
+					<input type="password" id="password" name="password" placeholder="••••" required />
+				</div>
+
+				<button type="submit" class="btn-action btn-primary">Log In</button>
+
+				<div class="login-footer">
+					<div class="footer-link-item">
+						<span>Forgot Password?</span>
+						<a th:href="@{/reset-password}">Click here</a>
+					</div>
+
+					<div class="footer-link-item">
+						<span>Don't have an account?</span>
+						<a th:href="@{/signup}">Sign Up</a>
+					</div>
+				</div>
+
+			</form>
+		</div>
+
+	</div>
+
+	<script th:src="@{/js/global.js}"></script>
+
+</body>
+
+</html>

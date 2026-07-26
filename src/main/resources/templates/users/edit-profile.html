@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Edit Profile</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/profile.css}">
+	<link rel="stylesheet" th:href="@{/css/login.css}">
+
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<div class="container">
+		<div class="page-header">
+			<a href="javascript:void(0);" onclick="history.back();" class="btn-back">
+				<!-- Left Arrow SVG -->
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="19" y1="12" x2="5" y2="12"></line>
+					<polyline points="12 19 5 12 12 5"></polyline>
+				</svg>
+				<span>Go Back</span>
+			</a>
+
+			<h1 class="page-title">Edit Profile</h1>
+		</div>
+
+
+		<div class="profile-container">
+			<div class="profile-card">
+				<form th:action="@{/users/edit}" th:object="${userDto}" method="post" enctype="multipart/form-data"
+					class="login-form">
+
+					<!-- Keep origImageFileName across form submits -->
+					<input type="hidden" th:field="*{origImageFileName}" />
+
+					<!-- Profile Picture Preview Box -->
+					<div class="profile-avatar" onclick="document.getElementById('fileInput').click();"
+						style="cursor: pointer;" title="Click to upload profile picture">
+						<img id="avatarPreview"
+							th:src="${userDto.origImageFileName != null and !#strings.isEmpty(userDto.origImageFileName) ? '/images/users/' + userDto.origImageFileName : '/images/users/default-avatar.jpg'}"
+							alt="Profile Preview" />
+					</div>
+
+					<!-- Hidden File Input linked directly to userDto.updatedImageFileName -->
+					<input type="file" id="fileInput" th:field="*{updatedImageFileName}" accept="image/*"
+						style="display: none;" onchange="previewImage(event)" />
+
+					<div class="input-group">
+						<label>Username</label>
+						<input type="text" th:field="*{username}" />
+						<p th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="error-alert"></p>
+					</div>
+
+					<div class="input-group">
+						<label>Email</label>
+						<input type="text" th:field="*{email}" required />
+						<p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-alert"></p>
+						<p th:if="${emailError != null}" class="error-alert" th:text="${emailError}"></p>
+					</div>
+
+					<div class="input-group">
+						<label>Phone Number</label>
+						<input type="text" th:field="*{phoneNumber}"
+							oninput="this.value = this.value.replace(/[^0-9]/g, '')" inputmode="numeric" />
+						<p th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}" class="error-alert">
+						</p>
+					</div>
+
+					<div class="input-group">
+						<label>Bio</label>
+						<input type="text" th:field="*{bio}" placeholder="Tell us about yourself..." />
+					</div>
+
+					<div class="btn-group">
+						<a href="javascript:void(0);" onclick="history.back();"
+							class="btn-action btn-secondary">Cancel</a>
+						<button type="submit" class="btn-action btn-primary">Save Changes</button>
+					</div>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function previewImage(event) {
+			const reader = new FileReader();
+			reader.onload = function () {
+				const output = document.getElementById('avatarPreview');
+				output.src = reader.result;
+			};
+			if (event.target.files && event.target.files[0]) {
+				reader.readAsDataURL(event.target.files[0]);
+			}
+		}
+	</script>
+</body>
+
+</html>

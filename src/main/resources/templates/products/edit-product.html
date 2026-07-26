@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cookie Bakery Shop - Create Product</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<div>
+		<h1>Edit Products 🍪</h1>
+		
+		<div>
+			<form method="post" enctype="multipart/form-data" th:object="${productDto}">
+				<div>
+					<label>ID</label>
+					<input readonly th:value="${product.id}">
+				</div>
+					
+				<div>
+					<label>Name</label>
+					<!-- Fixed: Changed to asterisk syntax and added correct error logic -->
+					<input th:field="*{name}">
+					<p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+				</div>
+				
+				<div>
+					<label>Description</label>
+					<!-- Fixed: Closed the textarea tag correctly -->
+					<textarea th:field="*{description}"></textarea>
+					<p th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+				</div>
+				
+				<div>
+					<label>Price</label>
+					<input type="number" step="0.01" th:field="*{price}">
+					<p th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></p>
+				</div>
+				
+				<div>
+					<label>Image</label>
+					<!-- Fixed: Mapped field to form tracking attribute -->
+					<input type="file" th:field="*{imageFileName}">
+					<p th:if="${#fields.hasErrors('imageFileName')}" th:errors="*{imageFileName}"></p>
+				</div>
+				
+				<div>
+					<button type="submit">Submit</button>
+					<div>
+						<!-- Fixed: Wrapped the URL path expression properly with @{...} -->
+						<a th:href="@{/products}" role="button">Cancel</a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</body>
+</html>

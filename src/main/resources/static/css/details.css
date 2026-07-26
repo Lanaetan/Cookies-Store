@@ -1,0 +1,247 @@
+:root {
+    --primary-color: #d97706; /* Warm cookie amber */
+    --primary-hover: #b45309;
+    --text-main: #1f2937;
+    --text-muted: #4b5563;
+    --price-color: #059669; /* Clean emerald green */
+    --bg-page: #f9fafb;
+    --bg-card: #ffffff;
+    --border-color: #e5e7eb;
+}
+
+/* Layout container centering the layout */
+.details-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Left Section: Image presentation */
+.image-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3f4f6;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0 20px 20px;
+    height: 350px;
+}
+
+.product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Right Section: Content details layout */
+.info-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 20px 40px 0;
+}
+
+.product-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: var(--text-main);
+}
+
+.product-desc {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.product-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--price-color);
+    margin-bottom: 30px;
+}
+
+/* Purchase / Action Form styling */
+.cart-form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+}
+
+.quantity-input {
+    width: 70px;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.quantity-input:focus {
+    border-color: var(--primary-color);
+}
+
+.btn-submit {
+    flex-grow: 1;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+    .details-container {
+        grid-template-columns: 1fr;
+        margin: 20px auto;
+        gap: 20px;
+    }
+    .image-section {
+        margin: 20px;
+        height: 250px;
+    }
+    .info-section {
+        padding: 0 20px 20px 20px;
+    }
+}
+
+/* ==========================================
+   Comments / Reviews Section
+   ========================================== */
+
+.comments-container {
+    max-width: 900px;
+    margin: 40px auto 60px auto;
+    padding: 0 20px;
+}
+
+.comments-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+.comment-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.my-comment {
+    background-color: #f5ede4; /* Soft green tint (or use #f0f7ff for light blue) */
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* Circular avatar styling */
+.comment-header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background-color: #e9ecef;
+    flex-shrink: 0;
+}
+
+.comment-username {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Push star ratings to the right */
+.comment-stars {
+    color: #ffc107; /* Star yellow */
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-left: auto;
+}
+
+.comment-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.btn-back {
+    display: inline-block;
+    margin: 20px auto 0 auto;
+    max-width: 900px;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.btn-back:hover {
+    color: var(--primary-color);
+}
+
+/* Aligning the back link container with your main layout card wrapper */
+body > .btn-back {
+    display: block;
+    width: fit-content;
+    margin-left: calc((100vw - 900px) / 2);
+}
+
+@media (max-width: 940px) {
+    body > .btn-back {
+        margin-left: 20px;
+    }
+}
+
+.review-action-box {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.btn-write-review {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #0d6efd;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-write-review:hover {
+    background-color: #0b5ed7;
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Checkout</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/profile.css}">
+	<link rel="stylesheet" th:href="@{/css/products.css}">
+	<link rel="stylesheet" th:href="@{/css/checkout.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<div class="container">
+		<div class="page-header">
+			<a href="javascript:void(0);" onclick="history.back();" class="btn-back">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+					stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="19" y1="12" x2="5" y2="12"></line>
+					<polyline points="12 19 5 12 12 5"></polyline>
+				</svg>
+				<span>Go Back</span>
+			</a>
+
+			<h1 class="page-title">Checkout</h1>
+		</div>
+
+		<!-- Single Form Wrapper -->
+		<form th:action="@{/orders/create}" th:object="${orderDto}" method="post">
+
+			<div class="checkout-layout">
+
+				<!-- LEFT COLUMN: Shipping Details & Payment -->
+				<div class="checkout-card">
+					<h3>Delivery Details</h3>
+
+
+					<div th:each="item, stat : *{cartItems}">
+						<input type="hidden" th:field="*{cartItems[__${stat.index}__].id}" />
+						<input type="hidden" th:field="*{cartItems[__${stat.index}__].quantity}" />
+						<input type="hidden" th:field="*{cartItems[__${stat.index}__].user.id}" />
+						<input type="hidden" th:field="*{cartItems[__${stat.index}__].product.id}" />
+					</div>
+
+					<div class="input-group">
+						<label>Name</label>
+						<input type="text" th:field="*{shippingName}">
+						<p th:if="${#fields.hasErrors('shippingName')}" th:errors="*{shippingName}" class="error-alert">
+						</p>
+					</div>
+
+					<div class="input-group">
+						<label>Phone Number</label>
+						<input type="text" th:field="*{shippingPhone}">
+						<p th:if="${#fields.hasErrors('shippingPhone')}" th:errors="*{shippingPhone}"
+							class="error-alert"></p>
+					</div>
+
+					<div class="input-group">
+						<label>Address</label>
+						<input type="text" th:field="*{shippingAddress}">
+						<p th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"
+							class="error-alert"></p>
+					</div>
+
+					<!-- City, State, Zip Row -->
+					<div class="form-row">
+						<div class="input-group">
+							<label>Postal Code</label>
+							<input type="text" th:field="*{shippingPostalCode}">
+							<p th:if="${#fields.hasErrors('shippingPostalCode')}" th:errors="*{shippingPostalCode}"
+								class="error-alert"></p>
+						</div>
+
+						<div class="input-group">
+							<label>City</label>
+							<input type="text" th:field="*{shippingCity}">
+							<p th:if="${#fields.hasErrors('shippingCity')}" th:errors="*{shippingCity}"
+								class="error-alert"></p>
+						</div>
+
+						<div class="input-group">
+							<label>State</label>
+							<select th:field="*{shippingState}" style="font-family: 'Poppins', sans-serif;">
+								<option value="" disabled selected>Select your state</option>
+								<option value="JOHOR">Johor</option>
+								<option value="KEDAH">Kedah</option>
+								<option value="KELANTAN">Kelantan</option>
+								<option value="MELAKA">Melaka</option>
+								<option value="NEGERI_SEMBILAN">Negeri Sembilan</option>
+								<option value="PAHANG">Pahang</option>
+								<option value="PERAK">Perak</option>
+								<option value="PERLIS">Perlis</option>
+								<option value="PENANG">Pulau Pinang</option>
+								<option value="SABAH">Sabah</option>
+								<option value="SARAWAK">Sarawak</option>
+								<option value="SELANGOR">Selangor</option>
+								<option value="TERENGGANU">Terengganu</option>
+								<option value="KUALA_LUMPUR">Kuala Lumpur (FT)</option>
+								<option value="LABUAN">Labuan (FT)</option>
+								<option value="PUTRAJAYA">Putrajaya (FT)</option>
+							</select>
+
+							<p th:if="${#fields.hasErrors('shippingState')}" th:errors="*{shippingState}"
+								class="error-alert"></p>
+						</div>
+					</div>
+
+					<div class="input-group">
+						<label>Remarks</label>
+						<textarea th:field="*{shippingNotes}" placeholder="Write your remarks..."
+							style="font-family: system-ui, -apple-system, sans-serif; font-size: 0.875rem;"></textarea>
+					</div>
+
+					<div class="input-group">
+						<label>Payment Method</label>
+						<select th:field="*{paymentMethod}">
+							<option value="CREDIT_CARD">Credit Card</option>
+							<option value="FPX">Online Banking (FPX)</option>
+							<option value="E_WALLET">E-wallet</option>
+							<option value="COD">Cash on Delivery</option>
+						</select>
+						<p th:if="${#fields.hasErrors('paymentMethod')}" th:errors="*{paymentMethod}"
+							class="error-alert"></p>
+					</div>
+
+					<!-- Price Summary Section -->
+					<div class="price-summary">
+						<div class="price-row">
+							<span>Subtotal (<span th:text="${cartItems != null ? cartItems.size() : 0}">0</span>
+								items)</span>
+							<span th:text="'RM ' + ${#numbers.formatDecimal(subtotal, 1, 'COMMA', 2, 'POINT')}">RM
+								0.00</span>
+						</div>
+
+						<div class="price-row">
+							<span>Shipping Fee</span>
+							<span th:text="'RM ' + ${#numbers.formatDecimal(shippingFee, 1, 'COMMA', 2, 'POINT')}">RM
+								0.00</span>
+						</div>
+
+						<div class="price-row total">
+							<span>Total Price:</span>
+							<span th:text="'RM ' + ${#numbers.formatDecimal(totalPrice, 1, 'COMMA', 2, 'POINT')}">RM
+								0.00</span>
+						</div>
+					</div>
+
+					<!-- Submit Button -->
+					<button type="submit" class="btn-pay">
+						Place Order & Pay
+					</button>
+				</div>
+
+				<!-- RIGHT COLUMN: Order Items Summary -->
+				<div class="checkout-card order-items-scroll">
+					<h3>Order Items</h3>
+
+					<div th:each="cartItem : ${cartItems}" class="order-item-card">
+
+						<!-- Product Image -->
+						<img th:src="@{'/images/products/' + ${cartItem.product.imageFileName}}" alt="Product Image"
+							class="order-item-img" />
+
+						<!-- Product Info -->
+						<div class="order-item-info">
+							<div th:text="${cartItem.product.name}" class="order-item-title"></div>
+							<div th:text="${cartItem.product.description}" class="order-item-desc"></div>
+						</div>
+
+						<!-- Item Pricing -->
+						<div class="order-item-pricing">
+							<div th:text="'RM ' + ${#numbers.formatDecimal(cartItem.product.price, 1, 'COMMA', 2, 'POINT')}"
+								class="unit-price"></div>
+							<div class="item-qty">
+								Qty: <span th:text="${cartItem.quantity}">1</span>
+							</div>
+							<div class="item-subtotal">
+								<span
+									th:text="'RM ' + ${#numbers.formatDecimal(cartItem.product.price * cartItem.quantity, 1, 'COMMA', 2, 'POINT')}">RM
+									0.00</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+</body>
+
+</html>

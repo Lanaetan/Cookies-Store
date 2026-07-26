@@ -1,0 +1,73 @@
+.comment-card {
+	max-width: 500px;
+	margin: 30px auto;
+	padding: 28px;
+	background-color: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* Username Display */
+.user-display {
+
+	margin-bottom: 20px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #eee;
+	display: flex;
+	flex-direction: column;
+}
+
+.user-avatar {
+	border-radius: 50%;
+}
+
+.user-username {
+	font-size: 16px;
+	font-weight: 600;
+	color: #2c3e50;
+}
+
+/* Star Rating Container */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;       /* Slightly increased gap to match larger star size */
+    line-height: 1;
+}
+
+/* Hide the default radio buttons */
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+/* Base Star Style (Unselected/Empty Star) */
+.star-rating label {
+    color: #e5e7eb; /* Soft grey color for unselected stars */
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.1s ease;
+	font-size: 1.5rem;
+}
+
+/* Highlight stars when checked */
+.star-rating input[type="radio"]:checked ~ label {
+    color: #f59e0b; /* Amber / Gold filled color */
+}
+
+/* Hover effects: Highlight current star + all preceding stars on hover */
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #fbbf24; /* Brighter gold hover color */
+}
+
+/* Slight scale effect on active click */
+.star-rating label:active {
+    transform: scale(1.15);
+}
+
+/* Error message styling */
+.error-msg {
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 4px;
+}

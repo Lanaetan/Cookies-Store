@@ -1,0 +1,222 @@
+.table-container {
+	margin-top: 30px;
+	width: 100%;
+}
+
+table {
+	width: 100%;
+	max-width: 1000px;
+	margin: 0 auto;
+	border-collapse: collapse;
+	background-color: #ffffff;
+	border-radius: 12px;
+	overflow: hidden;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+	border: 1px solid var(--border-color);
+}
+
+th,
+td {
+	padding: 16px;
+	text-align: center;
+	vertical-align: middle;
+	border-bottom: 1px solid var(--border-color);
+	color: var(--text-main);
+}
+
+th {
+	background-color: #f9fafb;
+	font-weight: 600;
+	text-transform: uppercase;
+	font-size: 0.85rem;
+	letter-spacing: 0.5px;
+	color: var(--text-muted);
+}
+
+tr:last-child td {
+	border-bottom: none;
+}
+
+/* Image formatting */
+table img {
+	border-radius: 8px;
+	object-fit: cover;
+	background-color: #f3f4f6;
+}
+
+/* Quantity Adjuster Buttons (- / +) */
+.quantity-control-btn {
+	background-color: #f3f4f6;
+	border: 1px solid var(--border-color);
+	color: var(--text-main);
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.quantity-control-btn:hover {
+	background-color: #e5e7eb;
+	border-color: #d1d5db;
+}
+
+.quantity-value {
+	display: inline-block;
+	width: 30px;
+	text-align: center;
+	font-weight: 600;
+	font-size: 1rem;
+	margin: 0 8px;
+}
+
+/* Actions */
+.btn-delete {
+	color: var(--delete-color);
+	text-decoration: none;
+	font-weight: 500;
+	font-size: 0.9rem;
+	padding: 6px 12px;
+	border: none;
+	border-radius: 6px;
+	transition: background-color 0.2s ease;
+
+}
+
+.btn-delete:hover {
+	background-color: var(--delete-hover);
+}
+
+.cart-summary-container {
+	width: 100%;
+	max-width: 1000px;
+	margin: 30px auto 0 auto;
+	display: flex;
+	justify-content: flex-end;
+}
+
+.cart-summary {
+	width: 100%;
+	max-width: 300px;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 15px;
+	background: var(--card-color);
+	padding: 40px;
+	border-radius: 16px;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.price-box {
+	display: flex;
+	justify-content: space-between;
+	color: var(--text-main);
+}
+
+.total-price-box {
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--text-main);
+	margin-bottom: 10px;
+}
+
+.total-price-box span:last-child {
+	color: var(--price-color);
+	margin-left: 5px;
+}
+
+/* Checkout Action */
+.btn-checkout {
+	display: inline-block;
+	background-color: var(--primary-color);
+	color: white;
+	text-decoration: none;
+	padding: 12px 36px;
+	font-size: 1.05rem;
+	font-weight: 600;
+	border-radius: 8px;
+	transition: background-color 0.2s ease;
+	box-shadow: 0 2px 4px rgba(217, 119, 6, 0.2);
+}
+
+.btn-checkout:hover {
+	background-color: var(--primary-hover);
+}
+
+.clickable-row {
+	transition: background-color 0.2s ease;
+}
+
+.clickable-row:hover {
+	background-color: lightgrey;
+	/* Slight grey background highlight on hover */
+}
+
+/* 1. Crucial: Prevents cells from ignoring widths based on content size */
+.cookie-table {
+	table-layout: fixed;
+	width: 100%;
+	border-collapse: collapse;
+}
+
+/* 2. Target specific columns cleanly by their order index positions */
+.cookie-table th:nth-child(2) {
+	width: 30%;
+}
+
+.cookie-table th:nth-child(3) {
+	width: 20%;
+}
+
+/* 3. Handle text overflow neatly inside fixed columns */
+.cookie-table td {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Container that manages alignment and gaps */
+.quantity-controls {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0px;
+	/* Adjust this value to bring them even closer (e.g., 2px) */
+}
+
+/* Ensure forms do not inject default margins */
+.quantity-controls form {
+	margin: 0;
+	padding: 0;
+	display: flex;
+}
+
+/* Reset default button sizes to sit tight */
+.quantity-control-btn {
+	margin: 0;
+	cursor: pointer;
+	/* Optional: Ensure text alignment within the button is centered */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Optional spacing tweaks around the number value */
+.quantity-value {
+	min-width: 20px;
+	text-align: center;
+	font-weight: 500;
+}
+
+.cart-checkbox {
+	accent-color: var(--primary-color);
+	cursor: pointer;
+	width: 18px;
+	height: 18px;
+}

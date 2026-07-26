@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us</title>
+    <link rel="stylesheet" th:href="@{/css/global.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+
+<body>
+    <!-- Navbar Fragment -->
+    <div th:replace="~{fragments/header :: navbar}"></div>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">About Us</h1>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="hero-content">
+                <span class="hero-subtitle">Baking Joy Daily</span>
+                <h2>Crafted with Love, Baked to Perfection</h2>
+                <p>Welcome to our bakery! We believe every cookie tells a story. From hand-picked organic ingredients to small-batch oven roasting, we are dedicated to bringing warmth and sweet indulgence to your doorstep.</p>
+            </div>
+            <div class="hero-image-wrapper">
+                <img th:src="@{/images/about-hero.jpg}" alt="Our Bakery Showcase" class="hero-img" 
+                     onerror="this.src='https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=800&auto=format&fit=crop'">
+            </div>
+        </section>
+
+        <!-- Features / Value Section -->
+        <section class="values-section">
+            <h3 class="section-title">Why Choose Us?</h3>
+            
+            <div class="values-grid">
+                <!-- Card 1 -->
+                <div class="value-card">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+                            <path d="M12 12 2.1 12.1"></path>
+                            <path d="M12 12 19.1 5"></path>
+                        </svg>
+                    </div>
+                    <h4>Fresh Ingredients</h4>
+                    <p>We source premium butter, real chocolate, and natural vanilla. No artificial preservatives, ever.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="value-card">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h4>Baked Daily</h4>
+                    <p>Every batch is freshly baked every morning to guarantee maximum crunch and flavor richness.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="value-card">
+                    <div class="icon-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h4>Made with Passion</h4>
+                    <p>Our artisanal bakers pour meticulous detail and warmth into every single tray we make.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call To Action -->
+        <section class="about-cta">
+            <h3>Ready to treat yourself?</h3>
+            <p>Explore our wide collection of handcrafted cookies and baked treats today!</p>
+            <a th:href="@{/products}" class="btn-action btn-primary btn-cta">Browse Products</a>
+        </section>
+    </div>
+</body>
+
+</html>

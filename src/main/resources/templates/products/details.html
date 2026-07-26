@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Product Details</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/details.css}">
+	<link rel="stylesheet" th:href="@{/css/carts.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<div th:if="${param.commentCreated}" class="toast-alert success-alert" style="color: green;">
+		Comment added!
+	</div>
+
+	<div th:if="${param.commentUpdated}" class="toast-alert success-alert" style="color: green;">
+		Comment updated!
+	</div>
+
+	<div th:if="${successMessage}" id="success-toast" class="alert alert-success" th:text="${successMessage}"></div>
+
+	<div class="container">
+		<a href="javascript:void(0);" onclick="history.back();" class="btn-back">
+			<!-- Left Arrow SVG -->
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+				stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			<span>Go Back</span>
+		</a>
+
+		<!-- Wrapped layout container -->
+		<div class="details-container">
+
+			<!-- Left Panel: Image presentation -->
+			<div class="image-section">
+				<img th:src="@{'/images/products/' + ${product.imageFileName}}" th:alt="${product.name}"
+					class="product-image">
+			</div>
+
+			<!-- Right Panel: Info and controls -->
+			<div class="info-section">
+				<h1 th:text="${product.name}" class="product-title"></h1>
+
+				<p th:text="${product.description}" class="product-desc"></p>
+
+				<!-- Fixed th:text syntax for rendering the value -->
+				<div th:text="'RM ' + ${#numbers.formatDecimal(product.price, 1, 2)}" class="product-price"></div>
+
+				<div>
+					<!-- <form th:action="@{/api/carts/add}" method="post" class="add-to-cart-form">
+						<input type="hidden" name="productId" th:value="${product.id}" />
+						<input type="number" name="quantity" value="1" min="1" class="quantity-input" />
+						<button type="submit" class="btn-submit">Add to Cart</button>
+					</form> -->
+					
+					<button type="button" class="btn-action btn-primary" th:onclick="|addToCart(${product.id})|">
+						Add to Cart
+					</button>
+				</div>
+			</div>
+
+		</div>
+
+		<!-- 2. Reviews Section Container -->
+		<div class="comments-container">
+			<h3 class="comments-title" th:text="'Customer Reviews (' + ${#lists.size(comments)} + ')'">Comments</h3>
+
+			<!-- NEW FEATURE: Write Review button if user is logged in AND has not commented yet -->
+			<div th:if="${loggedInUser != null}" class="review-action-box">
+
+				<!-- Filter the list to find the logged-in user's comment (if it exists) -->
+				<th:block th:with="userComments=${#lists.toList(comments).?[user.id == __${loggedInUser.id}__]}">
+
+					<!-- Case 1: Has NOT commented yet -> Link using product.id to create -->
+					<a th:if="${#lists.isEmpty(userComments)}" th:href="@{'/comments/create/' + ${product.id}}"
+						class="btn-action btn-primary">
+						Write a Review
+					</a>
+
+					<!-- Case 2: HAS commented -> Link using userComments[0].id (commentId) to edit -->
+					<a th:if="${!#lists.isEmpty(userComments)}" th:href="@{'/comments/edit/' + ${userComments[0].id}}"
+						class="btn-action btn-primary">
+						Edit a Review
+					</a>
+				</th:block>
+			</div>
+
+			<!-- STEP 1: Logged-in user's own comment -->
+			<th:block th:each="comment : ${comments}">
+				<div th:if="${loggedInUser != null && loggedInUser.id == comment.user.id}"
+					class="comment-card my-comment">
+
+					<div class="comment-header">
+						<img th:src="${comment.user.imageFileName != null ? '/images/users/' + comment.user.imageFileName : '/images/users/default-avatar.jpg'}"
+							alt="User Avatar">
+						<span th:text="${comment.user.username}" class="comment-username">Username</span>
+
+						<!-- Star Rating Grid -->
+						<div class="comment-stars">
+							<th:block th:each="i : ${#numbers.sequence(1, 5)}">
+								<span th:text="${i <= comment.rating ? '★' : '☆'}"></span>
+							</th:block>
+						</div>
+					</div>
+
+					<!-- Comment Text -->
+					<div style="display: flex; flex-direction: row; justify-content: space-between;">
+						<div th:text="${comment.description}" class="comment-text"></div>
+
+						<!-- Delete Comment -->
+						<a th:href="@{'/comments/delete/' + ${product.id}}"
+							onclick="return confirm('Remove this item from your cart?')" class="btn-delete"
+							title="Remove Item">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+								fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+								stroke-linejoin="round" class="icon-trash">
+								<polyline points="3 6 5 6 21 6"></polyline>
+								<path
+									d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+								</path>
+								<line x1="10" y1="11" x2="10" y2="17"></line>
+								<line x1="14" y1="11" x2="14" y2="17"></line>
+							</svg>
+						</a>
+					</div>
+				</div>
+			</th:block>
+
+			<!-- STEP 2: Other users' comments -->
+			<th:block th:each="comment : ${comments}">
+				<div th:if="${loggedInUser == null || comment.user.id != loggedInUser.id}" class="comment-card">
+
+					<div class="comment-header">
+						<img th:src="${comment.user.imageFileName != null ? '/images/users/' + comment.user.imageFileName : '/images/users/default-avatar.png'}"
+							alt="User Avatar">
+						<span th:text="${comment.user.username}" class="comment-username">Username</span>
+
+						<div class="comment-stars">
+							<th:block th:each="i : ${#numbers.sequence(1, 5)}">
+								<span th:text="${i <= comment.rating ? '★' : '☆'}"></span>
+							</th:block>
+						</div>
+					</div>
+					<div th:text="${comment.description}" class="comment-text"></div>
+				</div>
+			</th:block>
+		</div>
+	</div>
+
+	<script th:src="@{/js/global.js}"></script>
+</body>
+
+</html>

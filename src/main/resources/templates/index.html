@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Home Page</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/home.css}">
+	<link rel="stylesheet" th:href="@{/css/products.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<!-- Status Message -->
+	<div th:if="${param.loginSuccess}" class="toast-alert success-alert" style="color: green;">
+		Login successfully!
+	</div>
+
+	<div th:if="${param.orderPlaced}" class="toast-alert success-alert" style="color: green;">
+		Order placed successfully!
+	</div>
+
+	<!-- Product Container -->
+	<div class="container">
+
+		<!-- Banner Slider Container -->
+		<div class="slider-container">
+			<div class="slider-track" id="sliderTrack">
+				<!-- Loop through each event banner -->
+				<div th:each="event : ${events}" class="slide">
+					<a th:href="@{'/products/' + ${event.product.id}}">
+						<img th:src="@{'/images/events/' + ${event.imageFileName}}" th:alt="${event.title}"
+							class="slide-image">
+						<div class="slide-caption" th:text="${event.title}">Event Title</div>
+					</a>
+				</div>
+			</div>
+
+			<!-- Navigation Arrows -->
+			<button class="slider-arrow prev-arrow" id="prevBtn">&#10094;</button>
+			<button class="slider-arrow next-arrow" id="nextBtn">&#10095;</button>
+		</div>
+
+		<h2 class="page-subtitle">Other Products</h2>
+
+		<!-- Grid Container -->
+		<div class="product-grid">
+
+			<th:block th:each="product, status : ${products}">
+
+				<!-- Render normal product card only for the first 5 items (Index 0 to 4) - FIX: Added missing } -->
+				<div th:if="${status.index &lt; 5}" class="product-card">
+
+					<!-- 1. Image Container -->
+					<div class="image-container">
+						<img th:src="@{'/images/products/' + ${product.imageFileName}}" th:alt="${product.name}"
+							class="product-image">
+					</div>
+
+					<!-- 2. Content Wrapper -->
+					<div class="content-wrapper">
+
+						<div>
+							<!-- Name -->
+							<div th:text="${product.name}" class="product-name"></div>
+							<!-- Description -->
+							<div th:text="${product.description}" class="product-description"></div>
+						</div>
+
+						<!-- 3. Price -->
+						<div th:text="'RM ' + ${#numbers.formatDecimal(product.price, 1, 2)}" class="price-tag"></div>
+
+						<!-- 4. Action Buttons -->
+						<div class="btn-group">
+							<a th:href="@{/products/{id}(id=${product.id})}" class="btn-action btn-secondary">
+								Details
+							</a>
+
+							<button type="button" class="btn-action btn-primary"
+								th:onclick="|addToCart(${product.id})|">
+								Add to Cart
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Render the special 6th '...' card exactly at index 5 -->
+				<a th:if="${status.index == 5}" th:href="@{/products}" class="product-card more-card">
+					<div class="more-content">
+						<span class="more-dots">...</span>
+						<span class="more-text">View All Products</span>
+					</div>
+				</a>
+
+			</th:block>
+		</div>
+	</div>
+
+	<script th:src="@{/js/global.js}"></script>
+	<script th:src="@{/js/sliding-banner.js}"></script>
+</body>
+
+</html>

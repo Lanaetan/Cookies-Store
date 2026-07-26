@@ -1,0 +1,186 @@
+.main-header {
+    background-color:#d97245; 
+    color: white;
+    padding: 16px 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #faa928; /* Cookie amber highlight color on hover */
+}
+
+.alert-success {
+    max-width: 900px;
+    margin: 20px auto 0 auto;
+    padding: 12px 20px;
+    background-color: #d1fae5; /* Soft light green */
+    border: 1px solid #10b981; /* Deep emerald line */
+    color: #065f46;            /* Contrast dark green text */
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#success-toast {
+    opacity: 1;
+    transition: opacity 0.5s ease-out; /* Crucial for the fading logic */
+}
+
+/* Position anchor context for the badge */
+.cart-link {
+    position: relative;
+    display: inline-block;
+}
+
+/* Red circular item counter badge */
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px; /* Adjusted slightly outward to look balanced */
+    background-color: #ff4d4d;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 50%;
+    
+    /* Forces perfect circle proportions */
+    width: 18px;
+    height: 18px;
+    
+    /* Perfect flexbox centering */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Reset padding/margins to prevent stretching */
+    padding: 0;
+    margin: 0;
+}
+
+/* Container for dropdown positioning */
+.profile-dropdown-container {
+    display: flex;
+    align-items: center;
+}
+
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Hidden by default */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    left: 50%;                     /* Move 50% from the parent's left boundary */
+    transform: translateX(-50%);   /* Shift back left by 50% of its own width to center */
+    top: 100%;                     /* Position directly below the icon */
+    margin-top: 10px;              /* Slight vertical offset */
+    background-color: #ffffff;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    border: 1px solid #eeeeee;
+    padding: 6px 0;
+    z-index: 1000;
+}
+
+/* Show dropdown on hover */
+.profile-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Dropdown link items */
+.dropdown-item {
+    color: #333333;
+    padding: 7px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    transition: background-color 0.15s ease;
+    text-align: left;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+	box-sizing: border-box;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd;
+}
+
+/* Divider line before logout */
+.dropdown-divider {
+    height: 1px;
+    background-color: #eeeeee;
+}
+
+/* Invisible bridge to bridge the gap between icon and menu */
+.dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+/* Optional: Tiny decorative arrow pointing up at the center of the profile icon */
+.dropdown-menu::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-left: 1px solid #eeeeee;
+    border-top: 1px solid #eeeeee;
+}
+
+/* Logout button override */
+.logout-form {
+    margin: 0;
+}
+
+.logout-btn {
+    color: #dc3545; /* Red color for logout */
+}
+
+.logout-btn:hover {
+    background-color: #fff5f5;
+    color: #b02a37;
+}

@@ -1,0 +1,103 @@
+.slider-container {
+    position: relative;
+    margin: 20px auto;
+	margin-top: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    user-select: none;
+    cursor: grab;
+	border-radius: 16px;
+}
+
+.slider-container:active {
+    cursor: grabbing;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.4s ease-out;
+    width: 100%;
+}
+
+.slide {
+    min-width: 100%;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.slide-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.slide-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Arrow Navigation Buttons */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background 0.2s, transform 0.1s;
+    z-index: 10;
+}
+
+.slider-arrow:hover { background: #fff; }
+.prev-arrow { left: 15px; }
+.next-arrow { right: 15px; }
+
+/* 6th Card Specific Center Alignment Styling */
+.more-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #4b5563;
+    border: 2px dashed #d1d5db; /* Clean layout border dash */
+    background: #f9fafb;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.more-card:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+.more-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.more-dots {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.more-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+}

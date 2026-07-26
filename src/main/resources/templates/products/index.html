@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Cookie Bakery Shop</title>
+	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/products.css}">
+</head>
+
+<body>
+	<div th:replace="~{fragments/header :: navbar}"></div>
+
+	<div id="toast-alert" class="toast-alert success-alert" style="display: none; color: green;">
+		Order placed successfully!
+	</div>
+
+	<div class="container">
+		<div class="page-header">
+			<h1 class="page-title">Our Bakery Products</h1>
+		</div>
+
+		<!-- Grid Container -->
+		<div class="product-grid">
+
+			<!-- Card Container -->
+			<div th:each="product : ${products}" class="product-card">
+
+				<!-- 1. Image Container -->
+				<div class="image-container">
+					<img th:src="@{'/images/products/' + ${product.imageFileName}}" th:alt="${product.name}"
+						class="product-image">
+				</div>
+
+				<!-- 2. Content Wrapper -->
+				<div class="content-wrapper">
+
+					<div>
+						<!-- Name -->
+						<div th:text="${product.name}" class="product-name"></div>
+						<!-- Description -->
+						<div th:text="${product.description}" class="product-description"></div>
+					</div>
+
+					<!-- 3. Price -->
+					<div th:text="'RM ' + ${#numbers.formatDecimal(product.price, 1, 2)}" class="price-tag"></div>
+
+					<!-- 4. Action Buttons -->
+					<div class="btn-group">
+						<a th:href="@{/products/{id}(id=${product.id})}" class="btn-action btn-secondary">
+							Details
+						</a>
+
+						<button type="button" class="btn-action btn-primary" th:onclick="|addToCart(${product.id})|">
+							Add to Cart
+						</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<script th:src="@{/js/global.js}"></script>
+</body>
+
+</html>
